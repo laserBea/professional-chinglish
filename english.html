@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code-Driven Agentic Testing in Web Development</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081c30;color:#153149;font:clamp(17px,2vw,28px)/1.45 system-ui,sans-serif}section{display:none;background:#f5f8fb;min-height:100dvh;padding:6vh 7vw 13vh;border-left:10px solid #16a99a}section.active{display:block}section:first-child{background:#081c30;color:#fff}header,small,footer{font-size:clamp(13px,1.2vw,17px)}header{color:#078174;font-weight:700}section:first-child header{color:#66e3d6}h1{font-size:clamp(30px,4.6vw,65px);line-height:1.08;max-width:1100px;margin:3vh 0 4vh}li{margin:0 0 1em}img{display:block;max-width:100%;max-height:48vh;object-fit:contain}small{display:block;margin-top:2vh;color:#526b7e}.split{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}footer{position:fixed;bottom:0;left:0;right:0;background:#081c30;color:#fff;padding:9px 5vw;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:4px solid #16a99a}button,a{color:inherit}button{background:#173c54;padding:4px 12px;border:1px solid #668398;border-radius:4px;font:inherit;cursor:pointer}@media(max-width:760px){.split{grid-template-columns:1fr}img{max-height:32vh}}@media print{section,section.active{display:block;min-height:0;height:95vh;break-after:page}footer{display:none}}
+</style>
+<main>
+<section id="slide-1">
+<header>Speaker 1 · Motivation · 0:00–0:55</header>
+<h1>Code-Driven Agentic Testing in Web Development</h1>
+<div><ul><li>Bin Hong, Zhenchao Zhang, Jiyuan He, Kai Zhang, and Zhenya Huang · EMNLP 2026</li></ul></div>
+<small style="color:#b9d3e4">Six speakers · 20:00 planned speaking time · Questions follow the talk</small>
+</section>
+<section id="slide-2">
+<header>Speaker 1 · Motivation · 0:55–3:05</header>
+<h1>Why web testing needs more than a checklist</h1>
+<div><ul><li>Many defects only appear in a running browser.</li><li>A predefined checklist measures execution on known paths.</li><li>The paper asks whether models can discover previously unspecified functional defects.</li></ul></div>
+<small>Paper reference: §1</small>
+</section>
+<section id="slide-3">
+<header>Speaker 2 · CAT paradigm · 3:05–4:30</header>
+<h1>CAT, CATJudge, and CATTest</h1>
+<div><ul><li>CAT defines the code-driven testing paradigm.</li><li>CATJudge provides the environment in which models run tests.</li><li>CATTest supplies the applications and annotated defects used for evaluation.</li></ul></div>
+<small>Paper reference: §§1, 3</small>
+</section>
+<section id="slide-4">
+<header>Speaker 2 · CAT paradigm · 4:30–6:05</header>
+<h1>Three perspectives on web testing</h1>
+<div><ul><li>Developer-side: inspect source code without browser interaction.</li><li>User-side: interact through the screen, mouse, and keyboard.</li><li>Hybrid-side: use browser automation and inspect visual and browser feedback.</li></ul></div>
+<small>Paper reference: §3.1</small>
+</section>
+<section id="slide-5">
+<header>Speaker 3 · CATJudge framework · 6:05–7:30</header>
+<h1>CATJudge runtime</h1>
+<div class="split"><img src="assets/catjudge_framework.png" alt="CATJudge runtime"><ul><li>A remote service hosts the test application.</li><li>Browser-level and desktop-level tools share a virtual display.</li><li>The framework returns textual feedback and an updated screenshot.</li></ul></div>
+<small>Paper reference: Figure 2; §3.2</small>
+</section>
+<section id="slide-6">
+<header>Speaker 3 · CATJudge framework · 7:30–9:05</header>
+<h1>A test episode under partial observation</h1>
+<div><ul><li>Initial context: QA document and first screenshot.</li><li>Each turn adds text feedback and a fresh visual observation.</li><li>The episode ends with a verdict and a list of reported defects.</li></ul></div>
+<small>Paper reference: §3.2; Eq. 1</small>
+</section>
+<section id="slide-7">
+<header>Speaker 4 · Benchmark and scoring · 9:05–10:40</header>
+<h1>CATTest benchmark construction</h1>
+<div class="split"><img src="assets/cattest_pipeline.png" alt="CATTest benchmark construction"><ul><li>102 AI-generated applications across 9 categories.</li><li>190 annotated defects; 77.45% of projects contain at least one.</li><li>Human and model findings are pooled, checked, and deduplicated.</li></ul></div>
+<small>Paper reference: Figure 4; Table 5</small>
+</section>
+<section id="slide-8">
+<header>Speaker 4 · Benchmark and scoring · 10:40–12:15</header>
+<h1>How CATTest scores a report</h1>
+<div><ul><li>Project-level scores measure PASS / NOT_PASS classification.</li><li>R-score measures coverage of annotated defects.</li><li>P-score measures how often reported defects match annotations.</li></ul></div>
+<small>Paper reference: §3.3.2; Eqs. 2–3</small>
+</section>
+<section id="slide-9">
+<header>Speaker 5 · Results and ablations · 12:15–13:35</header>
+<h1>The strongest R-score was 42.57</h1>
+<div><ul><li>42.57 — highest R-score, Claude Opus 4.7.</li><li>48.56 — highest P-score, Gemini 3.1 Pro.</li><li>The two best scores came from different models.</li></ul></div>
+<small>Paper reference: Table 1; §4.1</small>
+</section>
+<section id="slide-10">
+<header>Speaker 5 · Results and ablations · 13:35–14:50</header>
+<h1>Project recall can hide missed defects</h1>
+<div><ul><li>Claude Sonnet 4.6: project recall 98.65, R-score 37.68.</li><li>GPT-5.4: project recall 93.67, R-score 17.58.</li><li>The project verdict can be correct even when most individual defects are missed.</li></ul></div>
+<small>Paper reference: Table 1; §4.1</small>
+</section>
+<section id="slide-11">
+<header>Speaker 5 · Results and ablations · 14:50–16:20</header>
+<h1>Hybrid-side testing led the comparison</h1>
+<div class="split"><img src="assets/tool_distribution.png" alt="Hybrid-side testing led the comparison"><ul><li>Hybrid-side: R 42.57 / P 38.30.</li><li>User-side: R 32.94 / P 27.83.</li><li>Developer-side: R 35.87 / P 10.60.</li></ul></div>
+<small>Paper reference: Table 3; Figure 5</small>
+</section>
+<section id="slide-12">
+<header>Speaker 6 · Failure modes and conclusions · 16:20–17:45</header>
+<h1>Three ways a test can fail</h1>
+<div><ul><li>Misread visual evidence: explain away an actual rendering defect.</li><li>Incomplete exploration: overlook a relevant interaction state.</li><li>Specification hallucination: treat an undocumented expectation as a requirement.</li></ul></div>
+<small>Paper reference: Appendix D; Figures 14–16</small>
+</section>
+<section id="slide-13">
+<header>Speaker 6 · Failure modes and conclusions · 17:45–18:55</header>
+<h1>Scope and limitations</h1>
+<div><ul><li>The reference bug set may still miss real defects.</li><li>The benchmark focuses on functional correctness and excludes subjective quality dimensions.</li><li>All benchmark applications come from one generation setup.</li></ul></div>
+<small>Paper reference: Limitations; Appendix A.3</small>
+</section>
+<section id="slide-14">
+<header>Speaker 6 · Failure modes and conclusions · 18:55–20:00</header>
+<h1>What the results support</h1>
+<div><ul><li>Code-driven browser interaction is a useful interface for exploratory QA.</li><li>Defect-level scoring reveals weaknesses that project-level verdicts conceal.</li><li>The evaluated models still require human oversight for reliable web QA.</li></ul></div>
+<small>Paper reference: §5</small>
+</section>
+</main>
+<footer><div><button id="prev" aria-label="Previous slide">←</button> <button id="next" aria-label="Next slide">→</button> <span id="position"></span></div><span>Arrow keys · F for fullscreen · Home / End</span><a href="speaker-script.md">Speaker script</a></footer>
+<script>
+const slides = Array.from(document.querySelectorAll("main section"));
+let current = 0;
+function show(index) {
+  current = Math.max(0, Math.min(index, slides.length - 1));
+  slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+  document.querySelector("#position").textContent = (current + 1) + " / " + slides.length;
+  document.querySelector("#prev").disabled = current === 0;
+  document.querySelector("#next").disabled = current === slides.length - 1;
+  history.replaceState(null, "", "#" + (current + 1));
+  window.scrollTo(0, 0);
+}
+document.querySelector("#prev").onclick = () => show(current - 1);
+document.querySelector("#next").onclick = () => show(current + 1);
+addEventListener("keydown", event => {
+  if (event.target.closest("button, a") && [" ", "Enter"].includes(event.key)) return;
+  if (["ArrowRight", "PageDown", " "].includes(event.key)) { event.preventDefault(); show(current + 1); }
+  if (["ArrowLeft", "PageUp"].includes(event.key)) { event.preventDefault(); show(current - 1); }
+  if (event.key === "Home") { event.preventDefault(); show(0); }
+  if (event.key === "End") { event.preventDefault(); show(slides.length - 1); }
+  if (event.key.toLowerCase() === "f") {
+    const action = document.fullscreenElement ? document.exitFullscreen?.() : document.documentElement.requestFullscreen?.();
+    action?.catch(() => {});
+  }
+});
+show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</html>
